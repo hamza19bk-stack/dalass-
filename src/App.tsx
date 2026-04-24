@@ -31,6 +31,7 @@ const TRANSLATIONS = {
     hero_location: "📍 AZROU | MAROC",
     hero_desc: "Café & Restaurant. Livraison disponible. Un lieu d'exception près de chez vous, prêt à ravir vos papilles.",
     btn_reserve: "RÉSERVER",
+    marquee_text: "CAFÉ FRAIS • BONNE AMBIANCE • DÉLICIEUX REPAS • ATMOSPHÈRE CHALEUREUSE • WIFI GRATUIT • À EMPORTER • ",
     gallery_title: "Aperçu Savoureux",
     gallery_desc: "Découvrez nos spécialités, une sélection de nos meilleurs plats préparés avec passion.",
     reviews_title: "Ce que nos clients disent",
@@ -50,6 +51,7 @@ const TRANSLATIONS = {
     hero_location: "📍 AZROU | MOROCCO",
     hero_desc: "Cafe & Restaurant. Delivery available. An exceptional place near you, ready to delight your taste buds.",
     btn_reserve: "BOOK NOW",
+    marquee_text: "FRESH COFFEE • GOOD VIBES • DELICIOUS FOOD • COZY ATMOSPHERE • FREE WIFI • TAKEAWAY AVAILABLE • ",
     gallery_title: "Tasty Overview",
     gallery_desc: "Discover our specialties, a selection of our best dishes prepared with passion.",
     reviews_title: "What our customers say",
@@ -69,6 +71,7 @@ const TRANSLATIONS = {
     hero_location: "📍 أزرو | المغرب",
     hero_desc: "مقهى ومطعم. خدمة التوصيل متوفرة. مكان استثنائي بالقرب منك، جاهز لإسعاد حواسك.",
     btn_reserve: "احجز الان",
+    marquee_text: "قهوة طازجة • أجواء رائعة • طعام لذيذ • جو مريح • واي فاي مجاني • خدمة الوجبات الجاهزة متوفرة • ",
     gallery_title: "نظرة شهية",
     gallery_desc: "اكتشف تخصصاتنا، مجموعة من أفضل أطباقنا المحضرة بشغف.",
     reviews_title: "ماذا يقول عملاؤنا",
@@ -201,13 +204,24 @@ export default function App() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 1 }}
-            className="mt-12"
+            className="mt-12 mb-16 md:mb-0"
           >
             <a href="#contact" className={`group inline-flex items-center gap-2 bg-[#c5a059] border border-[#c5a059] px-8 py-3.5 md:px-10 md:py-4 rounded-full hover:bg-transparent hover:text-[#c5a059] text-black transition-all duration-500 tracking-[0.15em] font-semibold text-sm ${isArabic ? 'font-serif text-base' : 'uppercase'}`}>
                {t.btn_reserve}
                {isArabic ? <ChevronRight className="w-5 h-5 rotate-180 group-hover:-translate-x-1 transition-transform" /> : <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />}
             </a>
           </motion.div>
+        </div>
+
+        {/* Marquee Scroller */}
+        <div className="absolute bottom-0 left-0 w-full overflow-hidden bg-gradient-to-r from-[#c5a059] via-[#eaddbd] to-[#c5a059] py-4 md:py-6 z-20 shadow-[0_-10px_40px_rgba(197,160,89,0.2)]" dir="ltr">
+          <div className="animate-marquee text-[#050505] text-sm md:text-xl tracking-[0.2em] md:tracking-[0.3em] font-black uppercase">
+             {[...Array(5)].map((_, i) => (
+                <span key={i} className="whitespace-nowrap px-4 drop-shadow-sm">
+                  {t.marquee_text}
+                </span>
+             ))}
+          </div>
         </div>
       </section>
 
